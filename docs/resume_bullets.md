@@ -9,12 +9,14 @@ github.com/GunjanPR/04-time-series-forecasting
 
 ## Final bullets (XYZ format)
 
-Written as "accomplished X, as measured by Y, by doing Z", strongest first. Every number comes
-from the README or the detailed bullets below, as measured on main on 2026-11-29.
+Written as "accomplished X, as measured by Y, by doing Z", strongest first. Every number was
+measured on one desktop, XTRRAGE (AMD Ryzen 7 9800X3D, RTX 5070 Ti 16 GB), with each before and
+after run on that same machine (re-runs of 2026-11-27 and 2026-11-29). Older laptop numbers in the
+detailed bullets below are kept for history only.
 
 - Beat the official M4 benchmark (Naive2) by **8.5% (OWA 0.915)** and seasonal naive by **26-28% MASE** across 1,500 rolling-origin series-windows, by building an ETS + ARIMA + Theta combination and testing it against 9 other methods with Diebold-Mariano, Holm-corrected Wilcoxon (p = 3e-51) and Friedman-Nemenyi tests.
 - Cut the LightGBM prediction-interval score **(MSIS) by 51% (22.4 → 11.0) at unchanged 95% coverage**, by making split-conformal intervals scale with each series' volatility.
-- Showed the best method depends on the domain (**a global LightGBM was best on 342 electricity clients at −3.0% MASE vs seasonal naive, Holm p = 1e-6**, while 3 statistical models did not beat the baseline), by extending the benchmark to a second dataset and replicating the M4 ranking on an independent sample (Spearman 0.92).
+- Showed the best method depends on the domain (**a global LightGBM was best on 342 electricity clients at −3.0% MASE vs seasonal naive, Holm p = 1e-6**, while 3 statistical models did not beat the baseline), by extending the benchmark to a second dataset and replicating the M4 ranking on an independent sample (Spearman 0.915).
 - Measured the gap to a foundation model (**zero-shot Chronos-2 at OWA 0.897 vs 0.915 on M4, 0.868 vs 0.920 on electricity**), by adding it and a nested-tuned LightGBM to the benchmark and reporting the pretraining-overlap caveat alongside.
 
 ## Detailed bullets and sources

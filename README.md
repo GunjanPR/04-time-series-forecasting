@@ -53,6 +53,19 @@ significance tests.
   worse. The lesson from M4 that statistical models clearly win does not transfer to a
   daily load series with a strong weekly cycle.
 
+## Re-measured on one desktop (2026-11-29)
+
+Every before/after below was run on the same machine in one session (AMD Ryzen 7 9800X3D, RTX 5070 Ti 16 GB, Ollama 0.40.19); the "before" code is the original commit, checked out and run there. Details: [summary.md](docs/results/xtrrage-rerun-2026-11-29/summary.md).
+
+| Metric | Before | After |
+|---|---|---|
+| Electricity MASE, seasonal naive → global LightGBM | 1.010 | **0.980 (−3.0%, Holm p = 1.0e-6)** |
+| M4 LightGBM interval score MSIS (pooled → volatility-adaptive conformal) | 22.40 (cov 94.9%) | **10.97 (cov 94.7%)** |
+| Electricity 95% coverage / MSIS, calibration origins K = 1 → 26 | 90.0% / 11.64 | **94.0% / 10.87** |
+| Seed-7 vs seed-42 ranking (Spearman) | - | **0.915** (Comb best, Prophet last on both) |
+
+M4 seed-42 accuracy matched the laptop to three decimals (2026-11-27).
+
 ## Overview
 
 Forecasting papers and blog posts often skip strong simple baselines, report one error
